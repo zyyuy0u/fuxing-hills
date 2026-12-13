@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#121715">
+  <title>校園細節對照 ｜ 復興山城</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --paper: #f3f2e8;
+      --weak: #b0bcb3;
+      --rule: #37413b;
+      --green: #c4e9c1;
+    }
+    * {box-sizing:border-box}
+    [hidden] {display:none!important}
+    body {
+      margin: 0;
+      background: #121715;
+      color: var(--paper);
+      font: 15px/1.5 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;
+    }
+    main {
+      width:min(1280px,93vw,max(860px,calc((100svh - 230px)*16/9)));
+      margin:0 auto; padding:clamp(16px,3vh,36px) 0 20px;
+    }
+    button,a {color:inherit; font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent}
+    button {border:0; background:transparent; padding:0; min-height:44px}
+    :focus-visible {outline:2px solid var(--green); outline-offset:3px; border-radius:4px}
+    header,.deck,.bar,.modes {display:flex;align-items:center}
+    header,.deck,.bar {justify-content:space-between}
+    h1 {display:flex;align-items:center; gap:16px; margin:0; font:600 26px/1.35 "Noto Serif TC","Songti TC",serif; letter-spacing:.11em}
+    h1 span {font:400 14px/1.45 system-ui,sans-serif; color:var(--weak); border-left:1px solid #68716b; padding-left:16px;letter-spacing:.12em}
+    a {text-decoration:none; font-size:14px; color:var(--green); padding:10px 0}
+    a:hover {text-decoration:underline;text-underline-offset:4px}
+    a svg {vertical-align:-3px; margin-left:5px}
+    .deck {border-top:1px solid var(--rule); margin-top:16px; gap:12px}
+    #scenes {display:flex;align-items:stretch;gap:clamp(13px,2vw,32px)}
+    #scenes button {font-size:14px; color:var(--weak); position:relative; min-height:56px; white-space:nowrap}
+    #scenes button[aria-pressed=true], #scenes button:hover {color:var(--paper)}
+    #scenes button[aria-pressed=true]::before {
+      content:"";position:absolute; left:0; right:0; top:-1px; height:2px; background:var(--green);
+    }
+    #count {font:13px/1 ui-monospace,monospace; white-space:nowrap; color:var(--weak);letter-spacing:.075em}
+    figure {margin:0}
+    .frame {
+      aspect-ratio:16/9; overflow:hidden; position:relative; isolation:isolate;
+      background:#232b27; --split:50%; user-select:none; -webkit-user-select:none;
+    }
+    .frame img, #photos {position:absolute; inset:0; width:100%; height:100%; display:block; pointer-events:none}
+    .before {clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+    .marker {position:absolute; left:var(--split); width:2px; top:0; bottom:0; background:white; transform:translateX(-50%); box-shadow:0 0 5px #0006}
+    .marker svg {display:block; position:absolute; width:42px; height:42px; top:50%; left:50%; transform:translate(-50%,-50%); filter:drop-shadow(0 1px 6px #1116)}
+    .tag {
+      position:absolute; top:15px; left:16px; pointer-events:none;
+      font-size:13px; letter-spacing:.12em; line-height:1;
+      padding:8px 11px; background:#0d1615c9; border:1px solid #ffffff42; border-radius:3px;
+    }
+    .tag.new {left:auto;right:16px}
+    #slider {
+      position:absolute; top:0; bottom:0; height:100%; left:-22px; width:calc(100% + 44px);
+      margin:0; padding:0; opacity:0; cursor:ew-resize; touch-action:pan-y;
+      appearance:none; -webkit-appearance:none; border:0;
+    }
+    #slider::-webkit-slider-thumb {appearance:none;-webkit-appearance:none;width:44px;height:44px}
+    #slider::-moz-range-thumb {width:44px; height:44px; border:0}
+    .frame:has(#slider:focus-visible)::after {content:"";position:absolute;inset:3px;outline:3px solid var(--green);pointer-events:none}
+    #status {
+      position:absolute; bottom:12px; left:50%; transform:translateX(-50%);
+      background:#121715e0; color:var(--paper); padding:8px 14px; font-size:14px;
+      pointer-events:none; border-radius:4px; text-align:center; width:max-content; max-width:90%;
+    }
+    #status:empty {display:none}
+    .bar {margin-top:15px; gap:12px}
+    .caption {display:flex;align-items:baseline; gap:18px}
+    .caption strong {font-weight:550; font-size:18px; letter-spacing:.06em}
+    .caption small {font-size:13px;color:var(--weak)}
+    .modes {border:1px solid #455349; border-radius:6px; overflow:hidden}
+    .modes button {padding:0 19px; font-size:14px; color:var(--weak);min-height:42px}
+    .modes button + button {border-left:1px solid #455349}
+    .modes button:hover {background:#233028;color:var(--paper)}
+    .modes button[aria-pressed=true] {background:var(--green);color:#172c21; font-weight:600}
+    .modes button:focus-visible {outline-offset:-4px;outline-color:currentColor}
+    @media (max-width:900px) {
+      .caption {display:block}
+      .caption small {display:block;margin-top:2px}
+      #count {display:none}
+      #scenes {justify-content:space-between;width:100%;gap:0}
+    }
+    @media (max-width:680px) {
+      main {width:100%;padding:14px 0}
+      header,.deck,.bar {margin-inline:4vw}
+      h1 {font-size:21px;gap:10px}
+      h1 span {font-size:12px;padding-left:10px;letter-spacing:.05em}
+      a {font-size:13px}
+      .deck {margin-top:12px;margin-bottom:10px}
+      #scenes {display:grid;grid-template-columns:repeat(4,1fr);padding-top:8px}
+      #scenes button {font-size:clamp(12px,3.4vw,14px);min-height:44px}
+      #scenes button[aria-pressed=true] {background:#29382f; color:var(--green);border-radius:3px}
+      #scenes button[aria-pressed=true]::before {display:none}
+      .bar {flex-direction:column;align-items:stretch}
+      .caption {display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+      .caption strong {font-size:16px}
+      .caption small {font-size:12px}
+      .modes button {flex:1; padding-inline:3px;min-height:44px}
+      .tag {top:9px;left:9px;font-size:11px;padding:6px 8px}
+      .tag.new {right:9px}
+      .marker svg {width:36px;height:36px}
+    }
+    @media (max-width:380px) {
+      h1 {flex-direction:column;align-items:flex-start;gap:1px}
+      h1 span {border:0;padding:0}
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>復興山城<span>校園細節對照</span></h1>
+    <a href="../index.html" hidden>進入遊戲<svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 10h15M11 4l6 6-6 6"/></svg></a>
+  </header>
+  <div class="deck">
+    <nav id="scenes" aria-label="選擇場景"></nav>
+    <span id="count" aria-hidden="true"></span>
+  </div>
+  <figure>
+    <div class="frame">
+      <div id="photos"></div>
+      <div id="controls" hidden>
+        <span class="tag old">原版</span><span class="tag new">新版</span>
+        <div class="marker" aria-hidden="true">
+          <svg viewBox="0 0 44 44" fill="none">
+            <circle cx="22" cy="22" r="21" fill="#fff"/>
+            <path d="M17 16l-6 6 6 6m10-12 6 6-6 6" stroke="#173026" stroke-linecap="round" stroke-width="2"/>
+          </svg>
+        </div>
+        <input id="slider" type="range" min="0" max="100" value="50" aria-label="原版顯示比例" aria-describedby="hint">
+      </div>
+      <div id="status" role="status"></div>
+    </div>
+    <figcaption class="bar">
+      <div class="caption">
+        <strong id="title" aria-live="polite">花台與木椅</strong>
+        <small id="hint">拖曳分隔線，或用左右鍵對照</small>
+      </div>
+      <div class="modes" role="group" aria-label="檢視方式">
+        <button data-part="100">整張原版</button>
+        <button data-part="50">雙圖對照</button>
+        <button data-part="0">整張新版</button>
+      </div>
+    </figcaption>
+  </figure>
+</main>
+<script>
+  const scenes = [
+    ['start','廣場'], ['garden','花台與木椅'], ['gate','校門'], ['sign','校名石碑'],
+    ['hall','穿堂'], ['field','操場'], ['room','110 教室'], ['books','自習閱覽區']
+  ]
+  const find = s => document.querySelector(s)
+  const slider = find('#slider')
+  const modes = [...document.querySelectorAll('[data-part]')]
+  if (location.protocol !== 'file:') find('header a').hidden = false
+
+  function split(value) {
+    slider.value = value
+    const p = Number(slider.value)
+    find('.frame').style.setProperty('--split', p + '%')
+    slider.setAttribute('aria-valuetext', '原版 ' + p + '%，新版 ' + (100-p) + '%')
+    find('.marker').hidden = p === 0 || p === 100
+    const minimum = 76 / Math.max(1,find('.frame').clientWidth) * 100
+    find('.old').hidden = p < minimum
+    find('.new').hidden = p > 100 - minimum
+    const mode = p === 0 || p === 100 ? p : 50
+    modes.forEach(button => button.setAttribute('aria-pressed', Number(button.dataset.part) === mode))
+  }
+  modes.forEach(button => button.onclick = () => split(button.dataset.part))
+  slider.oninput = () => split(slider.value)
+  window.addEventListener('resize', () => split(slider.value))
+  async function load(url, alt) {
+    const img = new Image()
+    img.alt = alt
+    img.src = url
+    await img.decode()
+    return img
+  }
+
+  // Only the last request may replace the two layers, in the same frame.
+  let request = 0
+  async function show(i) {
+    const token = ++request
+    const [id, title] = scenes[i]
+    find('#status').textContent = '載入' + title + '…'
+    try {
+      const [before, after] = await Promise.all([
+        load('before-' + id + '.jpg', title + '原版'),
+        load('after-' + id + '.jpg', title + '新版')
+      ])
+      if (token !== request) return
+      before.className = 'before'
+      find('#photos').replaceChildren(after, before)
+      find('#controls').hidden = false
+      find('#title').textContent = title
+      find('#count').textContent = String(i+1).padStart(2,'0') + ' / 08'
+      tabs.forEach((button, index) => button.setAttribute('aria-pressed', i === index))
+      split(50)
+      find('#status').textContent = ''
+    } catch {
+      if (token === request) find('#status').textContent = title + '載入失敗，請再選一次場景'
+    }
+  }
+  const tabs = scenes.map(([,title], i) => {
+    const button = document.createElement('button')
+    button.textContent = title
+    button.onclick = () => show(i)
+    find('#scenes').append(button)
+    return button
+  })
+  show(1)
+</script>
+</body>
+</html>
