@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline';script-src 'unsafe-inline';img-src 'self'">
+<title>復興山城｜光影對照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101815;color:#edf3ea;font:15px/1.6 system-ui,"Microsoft JhengHei",sans-serif}
+main{width:min(94%,1110px);margin:auto;padding:28px 0}header,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{border-bottom:1px solid #32493f;padding-bottom:14px}
+h1{font:600 clamp(24px,4vw,33px) Georgia,"Microsoft JhengHei",serif;letter-spacing:2px;margin:0}small{font-size:13px;letter-spacing:1px;color:#aabfb1}a{color:#c6e8bf;text-underline-offset:.28em}button{border:1px solid #415247;border-radius:6px;background:#1c2923;color:#eef3ed;padding:8px 13px;font:inherit;cursor:pointer}
+button[aria-pressed=true]{color:#13201b;background:#ccedc6}nav{justify-content:start;gap:8px;margin:20px 0 12px}figure{margin:0;position:relative;touch-action:pan-y;background:#162920;aspect-ratio:1135/780;overflow:hidden;border-radius:6px;--pct:50%}
+figure img{position:absolute;width:100%;height:100%;object-fit:cover}
+#left{clip-path:inset(0 calc(100% - var(--pct)) 0 0)}
+figure b{position:absolute;top:14px;padding:5px 10px;color:#fff;background:#06140ecc;border-radius:4px;font-weight:500;font-size:14px}
+#first{left:14px}#second{right:14px}#bar{position:absolute;left:var(--pct);height:100%;width:2px;background:#f2ffec;filter:drop-shadow(0 0 3px #101815)}
+#bar:before{content:'‹  ›';display:grid;place-items:center;background:#f2ffec;color:#103628;font:bold 23px system-ui;position:absolute;top:50%;width:36px;height:36px;border-radius:50%;transform:translate(-46%,-50%)}
+input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize}figure:focus-within{outline:2px solid #ccedc6;outline-offset:4px}p{color:#c5d2ca}footer{justify-content:start;gap:18px;padding:18px 0;border-top:1px solid #33483e}
+@media(max-width:650px){main{padding:16px 0}button{font-size:13px;padding:7px 9px}figure b{font-size:12px;top:7px}#first{left:6px}#second{right:6px}}
+</style></head>
+<body><main>
+<header><div><small>復興山城　／　瀏覽器實測</small><h1>復興大樓的光與影</h1></div><a href="../">進入 3D 場景 ↗</a></header>
+<nav aria-label="選取對照畫面"></nav>
+<figure><img id="right" alt=""><img id="left" alt=""><b id="first"></b><b id="second"></b><div id="bar"></div><input aria-label="拖曳比較左右影像" type="range" min="0" max="100" value="50"></figure>
+<p id="caption"></p>
+<footer><small>步行與近景</small><a href="Walk.jpg">第三人稱</a><a href="First.jpg">第一人稱</a><a href="Step.jpg">上階梯</a><a href="Ramp.jpg">坡道</a><a href="Student.jpg">人物</a><a href="Bag.jpg">背包</a><a href="Mobile.jpg">手機尺寸</a></footer>
+<small>所有畫面均取自 Windows Chrome 中的 Three.js 即時場景。拖動中線或聚焦後按左右方向鍵。雨量、亮燈分布與建築尺寸仍待實拍校正。</small>
+</main><script>
+const pairs=[
+ ['廣場中軸','Sun','Dusk','晴天日照','雨後黃昏','看兩側樹影與穿堂明暗，再沿著前景的積水找出電梯塔與窗框的倒影。'],
+ ['校景遠照','Wide','Evening','晴天日照','雨後黃昏','同一個廣角機位能看清左右花台與路緣，方便比對實拍的樹列間距、屋頂線及電梯位置。'],
+ ['穿堂光照','InsideRaw','Inside','關閉間接光','開啟間接光','切換預先計算的天空遮蔽及兩次漫反射。對照樑下、扶手及後方階梯的明暗。兩張皆開啟自動曝光。'],
+ ['穿堂日夜','InsideDay','Inside','晴天日照','雨後黃昏','從第一人稱對照門廳的漫射天光和暖色燈光。後方階梯與窗戶依照片暫估。']
+]
+const get=k=>document.getElementById(k),slide=document.querySelector('input')
+function split(){document.querySelector('figure').style.setProperty('--pct',slide.value+'%')}
+slide.oninput=split
+pairs.forEach(([title,l,r,a,b,c],i)=>{
+ const btn=document.createElement('button')
+ btn.textContent=title
+ btn.onclick=()=>{
+  for(const n of document.querySelectorAll('button'))n.setAttribute('aria-pressed',String(n===btn))
+  get('left').src=l+'.jpg';get('right').src=r+'.jpg'
+  get('left').alt=get('first').textContent=a;get('right').alt=get('second').textContent=b
+  get('caption').textContent=c;slide.value=50;split()
+ }
+ document.querySelector('nav').append(btn)
+})
+document.querySelector('button').click()
+</script></body></html>

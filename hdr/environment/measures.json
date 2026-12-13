@@ -1,0 +1,22 @@
+{
+  "units": "m",
+  "status": "photo_estimate_pending_video",
+  "floor_height": 3.76,
+  "floor_count": 4,
+  "entrance_risers": 9,
+  "entrance_rise": 0.16,
+  "entrance_run": 0.36,
+  "entrance_half_width": 5.25,
+  "lift_x": -9.35,
+  "lift_front_y": -1.58,
+  "tower_width": 10.4,
+  "hall_depth": 12.0,
+  "planter_x": 8.7,
+  "planter_y": -26.5,
+  "planter_length": 15.0,
+  "planter_width": 2.5,
+  "planter_soil_z": 0.26,
+  "library_face_x": -12.4,
+  "auditorium_face_x": 13.8,
+  "height_reference": "One floor estimated at 3.76 m. The map is local and does not encode survey coordinates."
+}

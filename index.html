@@ -728,7 +728,8 @@ select {
     margin: 7px 0;
   }
 }
-</style><!-- Three.js
+#hdr-link{pointer-events:auto;display:flex;align-items:center;gap:4px;border-radius:40px;background:var(--panel);color:var(--gold);border:1px solid #ffffff45;font-weight:700;font-size:14px;text-decoration:none;padding:0 15px}#hdr-link:hover,#hdr-link:focus-visible{background:#1a332f;color:white}
+ @media(max-width:520px),(pointer:coarse){#hdr-link{padding:0 9px;font-size:12px}#hdr-link span{display:none}}@media(max-width:350px){.brand svg,#time i{display:none}}</style><!-- Three.js
 The MIT License
 
 Copyright © 2010-2025 three.js authors
@@ -758,7 +759,7 @@ Environment textures by Poly Haven, CC0. -->
 <div id="hud">
  <header><div class="brand"><svg width="49" height="43" viewBox="0 0 50 43" fill="currentColor"><path d="M0 37 20 3h9L9 37zM14 37 33 5l17 32H33l-4-7h9l-5-10-10 17z"/></svg><div><b>復興山城</b><small>FUXING HILLS</small></div></div>
  <button id="mission"><span class="cam" data-icon="camera"></span><div><b>校園攝影誌</b><div id="goal"></div></div><span class="counter"><strong id="score">0</strong> / 7</span></button></header>
- <nav><button id="time" title="切換日照"><i data-icon="sun"></i><b id="clock">15:30</b></button><button class="round" id="volume" title="聲音"></button><button class="round" id="pause" title="選單 Esc" data-icon="pause"></button></nav>
+ <nav><a id="hdr-link" href="./hdr/" title="進入復興大樓的 HDR 光影場景">HDR<span> 廣場</span></a><button id="time" title="切換日照"><i data-icon="sun"></i><b id="clock">15:30</b></button><button class="round" id="volume" title="聲音"></button><button class="round" id="pause" title="選單 Esc" data-icon="pause"></button></nav>
  <div id="pin"><div class="tag" id="meters"></div><i data-icon="camera"></i><div class="stem"></div></div>
  <button id="radar" title="開啟校園地圖 M"><canvas id="mini" width="400" height="400"></canvas><span class="north">N</span><span id="mapkey">M</span><span class="loc"><i data-icon="pin"></i><b id="loc"></b></span></button>
  <div id="commands"><span><kbd>WASD</kbd> 移動</span><span><kbd>Shift</kbd> 跑步</span><span><kbd>F</kbd> 騎車</span><span><kbd>C</kbd> 拍照</span><span><kbd>V</kbd> 視角</span></div>
