@@ -3,9 +3,10 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "build": "node viewer/build.mjs",
-    "test": "node viewer/check.mjs",
-    "bake": "node viewer/bake.mjs"
+    "build": "node tools/build.js",
+    "build:web": "node tools/build.js --web",
+    "test": "python3 tools/check.py",
+    "bake": "node tools/bake.mjs"
   },
   "dependencies": {
     "esbuild": "0.25.10",

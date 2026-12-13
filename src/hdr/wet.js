@@ -80,6 +80,7 @@ const wetHeader = /* glsl */ `
   uniform sampler2D wetDetail, wetMirror;
   uniform mat4 wetProject;
   uniform float wetClock, wetValid, wetRoad;
+  uniform vec3 wetOrigin;
 
   // Each cell has its own sub-second wave train, followed by a pause.
   // Centres are inset further than the maximum radius, so rings never cut off.
@@ -99,7 +100,7 @@ const wetHeader = /* glsl */ `
 `
 
 const wetSurface = /* glsl */ `
-  vec2 wetPos = plazaPoint.xz;
+  vec2 wetPos = plazaPoint.xz - wetOrigin.xz;
   vec2 wetRot = mat2(.8, -.6, .6, .8) * wetPos;
   vec4 basin = texture2D(wetDetail, wetPos / vec2(13.4, 8.3) + vec2(.218, .471));
   vec4 wear = texture2D(wetDetail, wetRot / 3.58);
@@ -142,7 +143,7 @@ const wetSurface = /* glsl */ `
 const wetLighting = /* glsl */ `
   // Replace the smooth sky lobe with the projected scene in linear HDR.
   // Retain physically lit direct highlights, shadows and diffuse GI below it.
-  vec4 hit = wetProject * vec4(plazaPoint.x, 0., plazaPoint.z, 1.);
+  vec4 hit = wetProject * vec4(plazaPoint.x, wetOrigin.y, plazaPoint.z, 1.);
   vec2 sampleUV = hit.xy / max(.001, hit.w) * .5 + .5;
   vec2 edge = min(sampleUV, 1. - sampleUV);
   float visible = wetValid * smoothstep(0., .037, min(edge.x, edge.y));
@@ -163,6 +164,8 @@ export function wetGround({ THREE: T, renderer, scene, camera, plaza, mobile = f
     textureHeight: 2,
     multisample: 0,
   })
+  mirror.position.copy(plaza.position)
+  mirror.camera.layers.set(3)
   mirror.rotation.x = -Math.PI / 2
   mirror.updateMatrixWorld()
   // This helper is never attached to the scene. Only its clipped virtual
@@ -174,6 +177,7 @@ export function wetGround({ THREE: T, renderer, scene, camera, plaza, mobile = f
   const detail = asphalt(T)
   const projection = new T.Matrix4()
   const uniforms = {
+    wetOrigin: { value: plaza.position },
     wetProject: { value: projection },
     wetDetail: { value: detail },
     wetMirror: { value: target.texture },
@@ -225,29 +229,34 @@ export function wetGround({ THREE: T, renderer, scene, camera, plaza, mobile = f
     uniforms.wetValid.value = 0
     age = Infinity
   }
-  function update(dt = 0) {
+  function update(dt = 0, strength = 1, quality = 1) {
     if (!enabled || busy) return
     uniforms.wetClock.value += dt
     age += dt
     camera.updateWorldMatrix(true, false)
-    if (camera.matrixWorld.elements[13] <= 0.01) {
+    if (strength <= 0.001 || camera.matrixWorld.elements[13] <= plaza.position.y + 0.01) {
       uniforms.wetValid.value = 0
       return
     }
     renderer.getDrawingBufferSize(frame)
-    const ratio = Math.min(mobile ? 0.45 : 0.68, (mobile ? 512 : 1152) / Math.max(frame.x, frame.y))
+    const compact = mobile || quality === 0
+    const ratio = Math.min(
+      compact ? 0.43 : quality === 2 ? 0.65 : 0.52,
+      (compact ? 448 : quality === 2 ? 1100 : 800) / Math.max(frame.x, frame.y),
+    )
     const w = Math.max(2, Math.round(frame.x * ratio)),
       h = Math.max(2, Math.round(frame.y * ratio))
     const stable =
       previous.equals(camera.matrixWorld) && previousLens.equals(camera.projectionMatrix)
     if (
-      stable &&
-      age < (mobile ? 0.18 : 0.092) &&
+      age < (stable ? 0.135 : compact ? 0.077 : quality === 2 ? 0 : 0.035) &&
       w === target.width &&
       h === target.height &&
       uniforms.wetValid.value
-    )
+    ) {
+      uniforms.wetValid.value = strength
       return
+    }
     target.setSize(w, h)
     const currentTarget = renderer.getRenderTarget()
     const xr = renderer.xr.enabled
@@ -265,7 +274,7 @@ export function wetGround({ THREE: T, renderer, scene, camera, plaza, mobile = f
       projection.multiplyMatrices(mirror.camera.projectionMatrix, mirror.camera.matrixWorldInverse)
       previous.copy(camera.matrixWorld)
       previousLens.copy(camera.projectionMatrix)
-      uniforms.wetValid.value = 1
+      uniforms.wetValid.value = strength
       age = 0
     } finally {
       for (const p of patches) {

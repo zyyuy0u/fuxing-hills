@@ -1,7 +1,7 @@
-import M from '../environment/measures.json'
+import M from './measures.json'
 
-// Local embellishments for the photo study. These are illustrative details, not surveyed fixtures.
-export function campusDetails({ THREE: T, scene, plaza, mobile }) {
+// Illustrative architectural details around the plaza and stair hall.
+export function campusDetails({ THREE: T, plaza, mobile }) {
   const group = new T.Group()
   group.name = 'Campus architectural details'
   plaza.add(group)
@@ -374,31 +374,6 @@ export function campusDetails({ THREE: T, scene, plaza, mobile }) {
         box(x + 0.045 * q, 0.071, z, 0.01, 0.007, 0.434, rand() > 0.7 ? 0x836854 : 0x575750)
       for (const d of [-1, 1]) box(x, 0.07, z + d * 0.217, 0.374, 0.009, 0.016, 0x706257)
       damp([x, 0.05, z + 0.61], X(0.6), Z(-0.78))
-    }
-    // The lower part of the library wall has rain streaks in the reference.
-    for (let i = 0; i < 14; i++) {
-      const z = 11.89 + i * 1.706
-      if (s < 0) {
-        damp([M.library_face_x + 0.692, 6.36, z], Z(-0.151), Y(2.64))
-        damp([M.library_face_x + 0.692, 1.44, z], Z(0.151), Y(-2.87))
-        damp([M.library_face_x + 0.524, 4.066, z + 0.78], Z(-1.477), Y(1.47))
-        if (i < 6) {
-          pane([M.library_face_x + 0.128, 6.293, z + 0.786], Z(-1.41), Y(2.94), i % 4, i % 5 === 3)
-        }
-        pane([M.library_face_x + 0.128, 1.887, z + 0.786], Z(-1.398), Y(2.69), i % 4, false)
-      } else if (i < 8) {
-        const eastZ = 9.917 + i * 3.2
-        pane([M.auditorium_face_x - 0.138, 1.618, eastZ], Z(2.824), Y(3.064), i % 4, false)
-        pane(
-          [M.auditorium_face_x - 0.138, 5.46, eastZ],
-          Z(2.824),
-          Y(2.096),
-          (i + 2) % 4,
-          i === 2 || i === 5,
-        )
-        pane([M.auditorium_face_x - 0.138, 8.01, eastZ], Z(2.824), Y(2.096), (i + 1) % 4, false)
-        damp([M.auditorium_face_x - 0.566, 3.549, eastZ], Z(3.028), Y(0.684))
-      }
     }
     for (let j = 0; j < 22; j++) {
       const z = -M.planter_y - M.planter_length / 2 + ((j + 0.5) * M.planter_length) / 22

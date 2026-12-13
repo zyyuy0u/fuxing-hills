@@ -2,18 +2,19 @@
 // diffuse bounces against the actual triangles of both exported GLBs, per location.
 // First-order SH with the Lambert kernel folded in. RGB is incident diffuse / pi,
 // alpha is unobstructed sky. Eight RGBA slabs: {day,dusk} x {L0,x,y,z}.
-import { readFileSync, writeFileSync } from 'node:fs'
+import { readFileSync, writeFileSync, existsSync } from 'node:fs'
 import { isMainThread, Worker, workerData } from 'node:worker_threads'
 import { availableParallelism } from 'node:os'
 import * as T from 'three'
 import { MeshBVH } from 'three-mesh-bvh'
 const url = (path) => new URL(path, import.meta.url)
+const studio = existsSync(url('../studio/environment/Plaza.glb'))
 const {
   origin,
   size: [nx, ny, nz],
   spacing,
   rays,
-} = JSON.parse(readFileSync(url('probes.json')))
+} = JSON.parse(readFileSync(url('../src/hdr/probes.json')))
 const volume = nx * ny * nz
 const total = volume * 32
 
@@ -32,7 +33,7 @@ function mesh() {
   const pos = [],
     colors = []
   for (const f of ['Plaza', 'Garden']) {
-    const bytes = readFileSync(url('../environment/' + f + '.glb'))
+    const bytes = readFileSync(url((studio ? '../studio/environment/' : '../assets/') + f + '.glb'))
     const n = bytes.readUInt32LE(12),
       model = JSON.parse(bytes.toString('utf8', 20, 20 + n))
     function get(i) {
@@ -225,6 +226,6 @@ if (isMainThread) {
   )
   const result = new Uint8Array(shared)
   if (!result.some((x) => x > 150)) throw Error('No sky in bake')
-  writeFileSync(url('irradiance.bin'), result)
+  writeFileSync(url(studio ? '../studio/viewer/irradiance.bin' : '../assets/irradiance.bin'), result)
   console.log('Saved', total, 'bytes')
 } else integrate(workerData)

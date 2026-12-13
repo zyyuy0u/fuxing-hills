@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 50 43'%3E%3Crect width='50' height='43' fill='%23111e28' rx='8'/%3E%3Cpath fill='%23ffcf46' d='M0 37 20 3h9L9 37zM14 37 33 5l17 32H33l-4-7h9l-5-10-10 17z'/%3E%3C/svg%3E"><title>復興山城 ｜ 臺北市立復興高級中學 · Fuxing Hills</title>
+<style>/*STYLE*/</style></head>
+<body>
+<canvas id="game" aria-label="復興山城 3D 校園"></canvas><div id="shade"></div>
+<div id="hud">
+ <header><div class="brand"><svg width="49" height="43" viewBox="0 0 50 43" fill="currentColor"><path d="M0 37 20 3h9L9 37zM14 37 33 5l17 32H33l-4-7h9l-5-10-10 17z"/></svg><div><b>復興山城</b><small>FUXING HILLS</small></div></div>
+ <button id="mission"><span class="cam" data-icon="camera"></span><div><b>校園攝影誌</b><div id="goal"></div></div><span class="counter"><strong id="score">0</strong> / 7</span></button></header>
+ <nav><button id="time" title="切換天氣與時段 T" aria-label="切換天氣與時段"><i data-icon="rain"></i><b id="clock">17:10</b></button><button class="round" id="volume" title="聲音"></button><button class="round" id="pause" title="選單 Esc" data-icon="pause"></button></nav>
+ <div id="pin"><div class="tag" id="meters"></div><i data-icon="camera"></i><div class="stem"></div></div>
+ <button id="radar" title="開啟校園地圖 M"><canvas id="mini" width="400" height="400"></canvas><span class="north">N</span><span id="mapkey">M</span><span class="loc"><i data-icon="pin"></i><b id="loc"></b></span></button>
+ <div id="commands"><span><kbd>WASD</kbd> 移動</span><span><kbd>Shift</kbd> 跑步</span><span><kbd>F</kbd> 騎車</span><span><kbd>C</kbd> 拍照</span><span><kbd>V</kbd> 視角</span></div>
+ <div id="speed"></div><div id="hint"></div><div id="toast"></div>
+ <div id="stick"><div></div></div>
+ <div id="touch"><button id="sprint" data-icon="run"></button><button id="view" data-icon="eye"></button><button id="ride" data-icon="bike"></button><button id="shutter" data-icon="camera"></button></div>
+</div>
+<div id="flash"></div>
+<div id="overlay" hidden><article>
+<div class="top"><div><small>FUXING HILLS</small><h1 id="title">校園地圖</h1></div><button class="round" id="close" data-icon="close" title="返回遊戲"></button></div>
+<div id="content"></div>
+</article></div>
+<div id="loading"><strong>復興山城</strong><span>正在載入校園</span></div>
+<script type="application/json" id="files">/*FILES*/</script>
+<script>/*SCRIPT*/</script></body></html>

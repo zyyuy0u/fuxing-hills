@@ -138,15 +138,20 @@ function bake(T, source, dusk, small) {
   return sky
 }
 
-export function campusSky({ THREE: T, scene, renderer, mobile }) {
+export function campusSky({ THREE: T, scene, renderer, mobile, assets }) {
   const maps = new Map()
   function setDusk(enabled) {
     const key = enabled ? 'dusk' : 'day'
     if (!maps.has(key)) {
-      const binary = atob(blobs[key])
-      const bytes = new Uint8Array(binary.length)
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i)
-      const sky = bake(T, bytes, enabled, mobile)
+      const bytes = assets[key]
+      const sky = bake(
+        T,
+        bytes.byteOffset === 0 && bytes.byteLength === bytes.buffer.byteLength
+          ? bytes
+          : bytes.slice(),
+        enabled,
+        mobile,
+      )
       const pmrem = new T.PMREMGenerator(renderer)
       const atlas = pmrem.fromEquirectangular(sky)
       atlas.texture.name = 'Campus / ' + key
